@@ -33,7 +33,7 @@ function Dashboard() {
     queryFn: async () => {
       const { data } = await supabase
         .from("visits")
-        .select("id, visit_date, chief_complaint, diagnosis, workers(full_name, health_id)")
+        .select("id, worker_id, visit_date, chief_complaint, diagnosis, workers(full_name, health_id)")
         .order("created_at", { ascending: false })
         .limit(6);
       return data ?? [];
@@ -83,7 +83,7 @@ function Dashboard() {
         <CardContent className="divide-y divide-border p-0">
           {(recent.data ?? []).length === 0 && <div className="p-6 text-sm text-muted-foreground">No visits logged yet.</div>}
           {(recent.data ?? []).map((v: any) => (
-            <Link to="/workers/$id" params={{ id: v.workers ? undefined : "" } as never} key={v.id} className="block px-6 py-4 hover:bg-accent/40">
+            <Link to="/workers/$id" params={{ id: v.worker_id }} key={v.id} className="block px-6 py-4 hover:bg-accent/40">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-medium">{v.workers?.full_name ?? "Unknown"} <span className="ml-2 font-mono text-xs text-muted-foreground">{v.workers?.health_id}</span></div>
