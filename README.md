@@ -1,0 +1,1 @@
+A secure web-based platform that stores, manages, and provides easy access to migrant workers' medical records, enabling healthcare providers to retrieve patient information quickly and ensuring continuity of care across different locations.
